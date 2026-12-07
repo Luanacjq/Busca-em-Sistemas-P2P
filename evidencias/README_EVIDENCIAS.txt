@@ -1,14 +1,39 @@
 EVIDÊNCIAS DO TRABALHO
 ======================
 
-Esta pasta receberá automaticamente arquivos .txt e .csv quando você executar
-o programa. As capturas de tela devem ser feitas manualmente por você.
+Esta pasta recebe automaticamente os relatórios (.txt, .csv e .html) quando
+você executa o programa. Execute os comandos abaixo na pasta do projeto
+(onde está o main.py), na ordem, e tire as capturas de tela indicadas.
 
-Sugestão de capturas:
-01-configuracao-validada.png
-02-comparacao-algoritmos.png
-03-topologia-anel.png
-04-topologia-densa.png
-05-relatorios-gerados.png
+  1. Validação das configurações (válidas e inválidas)
+       python main.py --validar-todas
+     Captura: 01-validacao.png
 
-Não há resultados ou capturas pré-fabricados. Registre a execução real no seu PC.
+  2. Comparação dos 4 algoritmos numa busca
+       python main.py --config configs/rede_malha.json --origem n1 --recurso r8 --ttl 5 --visualizar
+     Captura: 02-comparacao-malha.png
+     Abra o evidencias/animacao_comparacao_*.html no navegador, clique em
+     "Animar" e capture: 03-animacao.png
+
+  3. Rede no formato texto do enunciado
+       python main.py --config configs/rede_enunciado.txt --origem n1 --recurso r17 --ttl 4
+     Captura: 04-rede-enunciado.png
+
+  4. Busca sem sucesso (recurso inexistente e TTL baixo)
+       python main.py --config configs/rede_anel.json --origem n1 --recurso r99 --ttl 3
+       python main.py --config configs/rede_anel.json --origem n1 --recurso r5 --ttl 2 --algoritmo flooding
+     Captura: 05-sem-sucesso.png
+
+  5. Efeito do cache (busca informada)
+       python main.py --config configs/rede_densa.json --recurso r10 --ttl 8 --demo-cache
+     Captura: 06-cache.png
+
+  6. Testes comparativos (tabelas e gráficos)
+       python main.py --experimentos --abrir
+     Capturas: 07-experimentos-terminal.png, 08-relatorio-tabelas.png e
+     09-relatorio-graficos.png (escolha cada rede no seletor do relatório)
+
+  7. A pasta evidencias com os arquivos gerados
+     Captura: 10-arquivos-gerados.png
+
+Não há resultados pré-fabricados aqui: registre a execução real no seu PC.

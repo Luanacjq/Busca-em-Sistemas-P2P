@@ -1,0 +1,5 @@
+﻿algoritmo;origem;recurso;ttl;encontrado;localizacao;respondido_por;cache_hit;mensagens;mensagens_busca;mensagens_duplicadas;mensagens_resposta;nos_envolvidos;nos;saltos;rodadas;caminho
+flooding;n1;r99;3;não;;;não;6;6;0;0;7;n1, n2, n3, n4, n6, n7, n8;;3;
+informed_flooding;n1;r99;3;não;;;não;6;6;0;0;7;n1, n2, n3, n4, n6, n7, n8;;3;
+random_walk;n1;r99;3;não;;;não;3;3;0;0;4;n1, n2, n3, n4;;3;n1 -> n2 -> n3 -> n4
+informed_random_walk;n1;r99;3;não;;;não;3;3;0;0;4;n1, n2, n3, n4;;3;n1 -> n2 -> n3 -> n4

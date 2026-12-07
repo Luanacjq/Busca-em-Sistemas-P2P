@@ -1,0 +1,25 @@
+> python main.py --config configs/rede_anel.json --origem n1 --recurso r5 --ttl 2 --algoritmo flooding
+
+Arquivo 'configs/rede_anel.json' carregado e validado com sucesso:
+  - rede conectada (não particionada)
+  - todos os nós têm entre 2 e 2 vizinhos
+  - todos os nós possuem recursos
+  - não há arestas de um nó para ele mesmo
+Rede: rede_anel
+Nós: 8 | Arestas: 8 | Vizinhos por nó: 2 a 2 (média 2.00; limite 2 a 2) | Diâmetro: 4
+
+================================================================
+Algoritmo:            flooding
+Busca:                n1 procura r5 (TTL 2)
+Resultado:            NÃO ENCONTRADO
+Mensagens trocadas:   4 (requisições: 4, das quais duplicadas: 0; respostas: 0)
+Nós envolvidos:       5 (n1, n2, n3, n7, n8)
+Caminho percorrido:   -
+Rodadas (tempo):      2
+================================================================
+
+Evidências salvas em:
+- evidencias\busca_rede_anel_20261207_153933.csv
+- evidencias\busca_rede_anel_20261207_153933.txt
+
+Dica: use --visualizar para gerar o desenho da rede e a animação da busca.

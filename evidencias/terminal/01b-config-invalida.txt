@@ -1,0 +1,6 @@
+> python main.py --config configs/invalidas/particionada.json
+
+
+ERRO NA CONFIGURAÇÃO (configs/invalidas/particionada.json):
+Configuração inválida:
+  - A rede está particionada. Nós sem caminho até n1: n4, n5, n6.

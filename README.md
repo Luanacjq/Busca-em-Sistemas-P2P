@@ -1,192 +1,192 @@
 # Trabalho 7 — Algoritmos de Busca em Sistemas P2P
 
-Implementação em Python dos algoritmos solicitados no enunciado:
-- `flooding`
-- `informed_flooding`
-- `random_walk`
-- `informed_random_walk`
+Simulador em Python de uma rede P2P não estruturada, com os quatro algoritmos pedidos no enunciado:
 
-O programa lê uma configuração JSON, valida a topologia, executa buscas e compara o número de mensagens e a quantidade de nós envolvidos. Não depende de bibliotecas externas.
+| `algo`                 | Descrição |
+|------------------------|-----------|
+| `flooding`             | Inundação: cada nó repassa a requisição a todos os vizinhos (exceto quem enviou). |
+| `informed_flooding`    | Inundação + cache local de localização de recursos. |
+| `random_walk`          | Passeio aleatório: a requisição segue por um único vizinho sorteado a cada salto. |
+| `informed_random_walk` | Passeio aleatório + cache local de localização de recursos. |
 
-## 1. Requisitos
+Usa **somente a biblioteca padrão** (Python 3.8 ou superior). Não é preciso instalar nada com `pip`.
 
-- Python 3.10 ou superior (recomendado).
-- VS Code (opcional).
-- Não é necessário instalar pacotes com pip.
+## Arquivos
 
-Para conferir se o Python está instalado, abra o terminal e execute:
-
-```bash
-python --version
+```text
+main.py            interface de linha de comando (todos os modos de execução)
+rede_p2p.py        leitura da configuração, validações e algoritmos de busca
+experimentos.py    testes comparativos (tabelas, CSV e relatório HTML com gráficos)
+visualizacao.py    desenho da rede e animação da busca (HTML)
+configs/           redes válidas usadas nos testes
+configs/invalidas/ redes com erro, para demonstrar as validações
+evidencias/        relatórios gerados ao executar o programa
 ```
 
-No Windows, se `python` não funcionar, tente:
+## 1. Formato do arquivo de configuração
 
-```bash
-py --version
+São aceitos dois formatos.
+
+**Formato texto, igual ao enunciado** (`.txt`, `.yaml` ou `.yml`), como em `configs/rede_enunciado.txt`:
+
+```text
+num_nodes: 12
+min_neighbors: 2
+max_neighbors: 4
+resources:
+   n1: r1, r2, r3
+   n2: r4, r5
+edges:
+   n1, n2
+   n1, n3
 ```
 
-## 2. Abrir o projeto
+**JSON** (`.json`), como em `configs/rede_malha.json`:
 
-1. Extraia o arquivo ZIP.
-2. Abra a pasta `trabalho_p2p` no VS Code.
-3. Abra o terminal integrado: **Terminal > Novo Terminal**.
-4. Confira se o terminal está na pasta que contém `main.py`.
-
-## 3. Executar a comparação dos quatro algoritmos
-
-No terminal, execute:
-
-```bash
-python main.py
+```json
+{
+  "num_nodes": 3, "min_neighbors": 1, "max_neighbors": 2,
+  "resources": { "n1": ["r1"], "n2": ["r2", "r3"], "n3": ["r3"] },
+  "edges": [["n1", "n2"], ["n2", "n3"]]
+}
 ```
 
-No Windows, também pode usar:
+Um mesmo recurso pode estar em mais de um nó (réplicas).
+
+### Verificações feitas após a leitura
+
+1. A rede não pode estar particionada: todo nó precisa ter caminho até todos os outros.
+2. O número de vizinhos de cada nó deve estar entre `min_neighbors` e `max_neighbors`.
+3. Não pode haver nó sem recursos.
+4. Não pode haver aresta de um nó para ele mesmo.
+
+Também são recusados: campos ausentes, valores não inteiros, arestas duplicadas, arestas com nós que não existem e `num_nodes` diferente da quantidade de nós descrita. Todos os erros encontrados são listados de uma vez.
+
+### Redes incluídas
+
+| Arquivo | Nós | Vizinhos | Característica |
+|---|---|---|---|
+| `rede_anel.json` | 8 | 2 | anel: cada nó tem exatamente 2 vizinhos |
+| `rede_malha.json` | 10 | 2 a 4 | malha intermediária |
+| `rede_densa.json` | 10 | 4 a 5 | muitas ligações |
+| `rede_enunciado.txt` | 12 | 2 a 3 | formato texto do enunciado, vários recursos por nó e réplicas |
+| `rede_grande.json` | 30 | 2 a 5 | rede maior; `r_video` (6 cópias), `r_musica` (4) e `r_livro` (2) são replicados |
+
+## 2. Como executar
+
+Abra o terminal na pasta do projeto (no VS Code: **Terminal > Novo Terminal**). No Windows, se `python` não funcionar, use `py`.
+
+### 2.1 Validar as configurações
 
 ```bash
-py main.py
+python main.py --validar-todas
 ```
 
-Por padrão, o programa carrega `configs/rede_malha.json`, inicia a busca em `n1`, procura `r8` com TTL 5 e compara os quatro algoritmos.
+Mostra quais redes são válidas e, para cada rede de `configs/invalidas/`, qual regra foi violada. Para testar uma rede inválida isoladamente:
 
-## 4. Executar um algoritmo específico
+```bash
+python main.py --config configs/invalidas/particionada.json
+```
 
-Exemplo de inundação:
+### 2.2 Uma busca (parâmetros do enunciado)
 
 ```bash
 python main.py --config configs/rede_malha.json --origem n1 --recurso r8 --ttl 5 --algoritmo flooding
 ```
 
-Passeio aleatório:
+| Opção | Parâmetro do enunciado |
+|---|---|
+| `--origem` | `node_id` |
+| `--recurso` | `resource_id` |
+| `--ttl` | `ttl` |
+| `--algoritmo` | `algo` (`flooding`, `informed_flooding`, `random_walk`, `informed_random_walk`) |
 
-```bash
-python main.py --config configs/rede_malha.json --origem n1 --recurso r8 --ttl 5 --algoritmo random_walk
-```
+Ao final, o programa informa o **número total de mensagens** trocadas e o **número total de nós envolvidos**. Também mostra a localização, se a resposta veio de um cache, o caminho e o número de rodadas. Use `--seed` para mudar o sorteio do passeio aleatório.
 
-Inundação informada:
-
-```bash
-python main.py --config configs/rede_malha.json --origem n1 --recurso r8 --ttl 5 --algoritmo informed_flooding
-```
-
-Passeio aleatório informado:
-
-```bash
-python main.py --config configs/rede_malha.json --origem n1 --recurso r8 --ttl 5 --algoritmo informed_random_walk
-```
-
-## 5. Modo interativo (para demonstrar o cache)
-
-Para realizar várias buscas na mesma rede sem apagar o cache entre elas:
-
-```bash
-python main.py --config configs/rede_malha.json --interativo
-```
-
-O programa solicitará algoritmo, nó inicial, recurso e TTL. Faça uma primeira busca
-informada até encontrar um recurso e depois repita uma busca informada a partir de
-um nó que participou da busca anterior. O terminal indicará se o cache foi utilizado.
-Digite `sair` para encerrar e salvar os relatórios.
-
-## 6. Testar outras topologias
-
-Execute a comparação com cada arquivo:
-
-```bash
-python main.py --config configs/rede_anel.json --origem n1 --recurso r6 --ttl 6
-```
+### 2.3 Comparar os quatro algoritmos numa mesma busca
 
 ```bash
 python main.py --config configs/rede_malha.json --origem n1 --recurso r8 --ttl 5
 ```
 
+Cada algoritmo começa com o cache vazio. Como uma única execução do passeio aleatório depende do sorteio, o programa também mostra a média de 200 execuções.
+
+### 2.4 Demonstrar o cache (busca informada)
+
 ```bash
-python main.py --config configs/rede_densa.json --origem n1 --recurso r10 --ttl 4
+python main.py --config configs/rede_densa.json --recurso r10 --ttl 8 --demo-cache
 ```
 
-Você também pode alterar origem, recurso e TTL. Os nós e recursos válidos estão descritos nos arquivos JSON.
+Todos os nós procuram o mesmo recurso, um após o outro. O programa mostra, busca a busca, as mensagens com e sem cache e a redução total.
 
-## 7. Evidências
+### 2.5 Modo interativo (demonstração ao vivo)
 
-Toda execução gera automaticamente dois arquivos na pasta `evidencias/`:
-
-- Um arquivo `.txt`, com os detalhes de cada busca.
-- Um arquivo `.csv`, que pode ser aberto no Excel ou Google Planilhas.
-
-Os nomes incluem data e hora para não sobrescrever evidências anteriores.
-
-### Evidências que você deve registrar manualmente
-
-Tire capturas de tela reais do seu computador mostrando:
-
-1. O terminal com a mensagem de configuração carregada e validada.
-2. A comparação dos quatro algoritmos e seus totais de mensagens/nós.
-3. Uma execução usando `rede_anel.json`.
-4. Uma execução usando `rede_densa.json`.
-5. Os arquivos `.txt` e `.csv` criados na pasta `evidencias`.
-6. Opcional: uma execução com recurso inexistente ou TTL baixo, para demonstrar busca sem sucesso.
-
-Salve as capturas de tela dentro de `evidencias/`, por exemplo:
-
-- `01-configuracao-validada.png`
-- `02-comparacao-algoritmos.png`
-- `03-topologia-anel.png`
-- `04-topologia-densa.png`
-- `05-relatorios-gerados.png`
-
-As imagens não estão preenchidas antecipadamente: você deve capturar as telas depois de executar o programa. Não use resultados inventados como evidência.
-
-## 8. Formato do arquivo de configuração
-
-Os arquivos estão em JSON. Exemplo simplificado:
-
-```json
-{
-  "num_nodes": 3,
-  "min_neighbors": 1,
-  "max_neighbors": 2,
-  "resources": {
-    "n1": ["r1"],
-    "n2": ["r2"],
-    "n3": ["r3"]
-  },
-  "edges": [
-    ["n1", "n2"],
-    ["n2", "n3"]
-  ]
-}
+```bash
+python main.py --config configs/rede_enunciado.txt --interativo --visualizar
 ```
 
-Regras verificadas pelo programa:
-- A rede deve ser conectada (não pode estar particionada).
-- O grau de cada nó deve respeitar `min_neighbors` e `max_neighbors`.
-- Todo nó deve possuir pelo menos um recurso.
-- Não pode existir aresta de um nó para ele mesmo.
+O menu permite fazer buscas, comparar os quatro algoritmos, listar nós, vizinhos e recursos, ver o conteúdo do cache e limpá-lo. O cache é mantido entre as buscas.
 
-## 9. Como funciona a contagem
+### 2.6 Representação gráfica e animação (requisito opcional)
 
-- Cada mensagem de requisição enviada de um nó para um vizinho conta como uma mensagem.
-- Quando o recurso é encontrado, cada salto da resposta até o nó de origem também é contado.
-- Em uma consulta atendida pelo cache, são contadas as mensagens necessárias para consultar o detentor conhecido e retornar a localização à origem.
-- Nós envolvidos são os nós que participaram da requisição ou da rota de consulta/resposta contabilizada.
-- O TTL limita os saltos da requisição. A resposta percorre o caminho de retorno e também é contabilizada.
+Acrescente `--visualizar` em qualquer comando de busca (e `--abrir` para abrir o navegador automaticamente):
 
-O passeio aleatório usa a semente padrão `42` para que a sequência de escolhas seja reproduzível. Altere `--seed` para experimentar outra sequência.
-
-## 10. Observação sobre cache
-
-O cache é mantido durante a execução do programa. Uma comparação inicial limpa o cache antes de cada algoritmo, evitando que um algoritmo seja favorecido por uma busca anterior. Para demonstrar o efeito do cache, seria possível executar buscas sequenciais no mesmo processo; a interface atual compara os algoritmos com cache inicial limpo.
-
-## 11. Estrutura
-
-```text
-trabalho_p2p/
-├── main.py
-├── README.md
-├── configs/
-│   ├── rede_anel.json
-│   ├── rede_malha.json
-│   └── rede_densa.json
-└── evidencias/
-    └── README_EVIDENCIAS.txt
+```bash
+python main.py --config configs/rede_grande.json --origem n1 --recurso r_livro --ttl 6 --visualizar --abrir
 ```
+
+É gerado um arquivo `evidencias/animacao_*.html` com:
+
+- o desenho da rede (passe o mouse sobre um nó para ver os recursos);
+- a animação, rodada a rodada, de cada mensagem: requisição em azul, duplicada tracejada em cinza e resposta em laranja;
+- o contador de mensagens e o registro de todas as mensagens enviadas.
+
+### 2.7 Testes comparativos (tabelas e gráficos)
+
+```bash
+python main.py --experimentos --abrir
+```
+
+Para cada rede de `configs/` e cada TTL (1, 2, 3, 4, 5, 6, 8, 10, 15 e 20), os quatro algoritmos executam **a mesma sequência de 300 buscas**: mesmas origens, mesmos recursos e mesmas sementes. Dez por cento dessas buscas são por um recurso que não existe. Leva poucos segundos.
+
+Os arquivos são gerados em `evidencias/experimentos_<data>/`:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `relatorio.html` | tabelas e gráficos interativos (escolha a rede no seletor) |
+| `relatorio.txt` | as mesmas tabelas em texto |
+| `resumo.csv` | uma linha por rede × TTL × algoritmo (abre no Excel) |
+| `buscas_detalhadas.csv` | uma linha por busca executada |
+| `topologias.csv` | características de cada rede (grau, diâmetro etc.) |
+
+Métricas calculadas:
+
+| Métrica | Significado |
+|---|---|
+| Taxa de sucesso | % das buscas por recursos existentes que encontraram o recurso |
+| Msgs/busca | média de mensagens por busca (também separada em buscas com e sem sucesso) |
+| Msgs por sucesso | total de mensagens ÷ buscas bem-sucedidas (custo de cada recurso localizado) |
+| Nós/busca | média de nós envolvidos |
+| Saltos | distância média até o nó que respondeu |
+| Rodadas | tempo até a resposta chegar à origem |
+| Duplicadas | requisições recebidas por um nó que já tinha recebido a mesma busca (só na inundação) |
+| Resp. cache | % dos sucessos respondidos pelo cache (algoritmos informados) |
+| TTL p/ 90% | menor TTL com o qual o algoritmo encontra o recurso em pelo menos 90% das buscas |
+
+As opções `--configs`, `--ttls 1,2,4,8`, `--buscas 500`, `--inexistentes 0.2` e `--seed` permitem mudar o experimento.
+
+## 3. Como as mensagens são contadas
+
+A simulação é feita em **rodadas**: uma mensagem enviada na rodada *t* chega ao destino na rodada *t + 1*.
+
+- **Requisição (QUERY):** cada envio de um nó para um vizinho conta 1 mensagem. Na inundação, cópias que chegam a um nó que já recebeu a busca também contam; elas aparecem como *duplicadas* e são descartadas.
+- **Resposta:** quem tem o recurso responde pelo caminho inverso. Cada salto da resposta até a origem conta 1 mensagem.
+- **Fim da busca:** a busca termina quando a primeira resposta chega à origem. Entram na contagem todas as mensagens enviadas até esse instante, inclusive as que ainda circulavam em paralelo na inundação. Se nenhuma resposta chegar, a busca termina quando não houver mais mensagens circulando, e o resultado é "não encontrado".
+- **TTL:** é o número máximo de saltos da requisição. Cada salto decrementa o TTL e, quando ele chega a zero, a requisição não é mais repassada. Com TTL 0 só o próprio nó de origem é consultado.
+- **Nós envolvidos:** a origem mais todos os nós que enviaram ou receberam alguma mensagem.
+- **Passeio aleatório:** a requisição carrega a lista de nós já visitados e prefere vizinhos ainda não visitados. Se não houver nenhum, escolhe um vizinho diferente do remetente. A resposta volta pelo caminho percorrido, sem os ciclos.
+- **Busca informada (cache):** cada nó guarda `recurso → nó que o possui`. Quando uma resposta passa por um nó a caminho da origem, ele aprende a localização. Nas versões informadas, um nó que já sabe a localização responde direto à origem e não repassa a busca. Se a própria origem já sabe, a busca custa 0 mensagens.
+
+## 4. Evidências
+
+Veja `evidencias/README_EVIDENCIAS.txt` para a lista de comandos e de capturas de tela sugeridas.

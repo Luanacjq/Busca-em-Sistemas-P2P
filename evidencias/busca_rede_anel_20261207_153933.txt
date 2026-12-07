@@ -1,0 +1,15 @@
+EVIDÊNCIAS - BUSCAS EM SISTEMA P2P
+Data e hora: 07/12/2026 15:39:33
+Rede: rede_anel | 8 nós | 8 arestas | vizinhos 2-2 | diâmetro 4
+======================================================================
+
+Algoritmo: flooding
+Busca: n1 procura r5 com TTL 2
+Encontrado: Não
+Localização: não localizada
+Resposta pelo cache: Não
+Mensagens: 4 (requisições 4, duplicadas 0, respostas 0)
+Nós envolvidos: 5 (n1, n2, n3, n7, n8)
+Caminho: -
+Rodadas: 2
+----------------------------------------------------------------------

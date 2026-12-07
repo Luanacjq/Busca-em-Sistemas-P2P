@@ -1,0 +1,53 @@
+EVIDÊNCIAS - BUSCAS EM SISTEMA P2P
+Data e hora: 07/12/2026 15:39:33
+Rede: rede_anel | 8 nós | 8 arestas | vizinhos 2-2 | diâmetro 4
+======================================================================
+
+Algoritmo: flooding
+Busca: n1 procura r99 com TTL 3
+Encontrado: Não
+Localização: não localizada
+Resposta pelo cache: Não
+Mensagens: 6 (requisições 6, duplicadas 0, respostas 0)
+Nós envolvidos: 7 (n1, n2, n3, n4, n6, n7, n8)
+Caminho: -
+Rodadas: 3
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n1 procura r99 com TTL 3
+Encontrado: Não
+Localização: não localizada
+Resposta pelo cache: Não
+Mensagens: 6 (requisições 6, duplicadas 0, respostas 0)
+Nós envolvidos: 7 (n1, n2, n3, n4, n6, n7, n8)
+Caminho: -
+Rodadas: 3
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n1 procura r99 com TTL 3
+Encontrado: Não
+Localização: não localizada
+Resposta pelo cache: Não
+Mensagens: 3 (requisições 3, duplicadas 0, respostas 0)
+Nós envolvidos: 4 (n1, n2, n3, n4)
+Caminho: n1 -> n2 -> n3 -> n4
+Rodadas: 3
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n1 procura r99 com TTL 3
+Encontrado: Não
+Localização: não localizada
+Resposta pelo cache: Não
+Mensagens: 3 (requisições 3, duplicadas 0, respostas 0)
+Nós envolvidos: 4 (n1, n2, n3, n4)
+Caminho: n1 -> n2 -> n3 -> n4
+Rodadas: 3
+----------------------------------------------------------------------
+
+RESUMO
+
+PASSEIO ALEATÓRIO - média de 200 execuções (sementes diferentes, cache vazio):
+  taxa de sucesso: 0.0% | mensagens por busca: 3.0 | saltos médios quando encontra: 0.0

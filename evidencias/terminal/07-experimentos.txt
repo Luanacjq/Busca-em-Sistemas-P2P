@@ -1,0 +1,104 @@
+> python main.py --experimentos
+
+
+TESTES COMPARATIVOS: 5 rede(s), TTLs [1, 2, 3, 4, 5, 6, 8, 10, 15, 20], 300 buscas por rede e TTL
+  rede_anel: 8 nós, diâmetro 4, 300 buscas x 10 TTLs x 4 algoritmos
+  rede_densa: 10 nós, diâmetro 3, 300 buscas x 10 TTLs x 4 algoritmos
+  rede_enunciado: 12 nós, diâmetro 4, 300 buscas x 10 TTLs x 4 algoritmos
+  rede_grande: 30 nós, diâmetro 6, 300 buscas x 10 TTLs x 4 algoritmos
+  rede_malha: 10 nós, diâmetro 3, 300 buscas x 10 TTLs x 4 algoritmos
+
+TESTES COMPARATIVOS - ALGORITMOS DE BUSCA EM REDES P2P
+Data: 07/12/2026 15:39:35
+Buscas por rede e por TTL: 300 (10% por recurso inexistente)
+TTLs testados: 1, 2, 3, 4, 5, 6, 8, 10, 15, 20 | semente: 42
+
+Legenda: Msgs por sucesso = total de mensagens / buscas que encontraram o recurso.
+         Rodadas = tempo até a resposta chegar à origem (1 rodada = 1 salto).
+         Taxa de sucesso calculada só sobre buscas por recursos que existem.
+
+TOPOLOGIAS
+Rede            Nós  Arestas  Grau min  Grau max  Grau médio  Diâmetro  Recursos
+--------------------------------------------------------------------------------
+rede_anel         8        8         2         2         2.0         4         8
+rede_densa       10       23         4         5         4.6         3        10
+rede_enunciado   12       16         2         3        2.67         4        17
+rede_grande      30       51         2         5         3.4         6        33
+rede_malha       10       16         2         4         3.2         3        10
+
+====================================================================================================
+COMPARAÇÃO DIRETA (TTL de referência = menor TTL testado >= diâmetro da rede)
+====================================================================================================
+
+rede_anel (TTL = 4)
+Algoritmo                    Sucesso  Msgs/busca  Msgs/busca c/ sucesso  Msgs/busca s/ sucesso  Msgs por sucesso  Nós/busca  Saltos  Rodadas  Duplicadas  Resp. cache
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Inundação                     100.0%         7.0                    6.9                    8.0               8.0        6.1     2.0      4.0         0.2         0.0%
+Inundação informada           100.0%         1.7                    0.8                    8.0               1.9        2.3     0.2      0.4         0.1        79.9%
+Passeio aleatório              60.2%         4.0                    4.0                    4.0               7.5        3.9     2.0      4.0         0.0         0.0%
+Passeio aleatório informado    97.7%         0.9                    0.4                    4.0               1.1        1.7     0.2      0.4         0.0        80.2%
+
+rede_densa (TTL = 3)
+Algoritmo                    Sucesso  Msgs/busca  Msgs/busca c/ sucesso  Msgs/busca s/ sucesso  Msgs por sucesso  Nós/busca  Saltos  Rodadas  Duplicadas  Resp. cache
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Inundação                     100.0%        25.3                   24.3                   36.8              27.6        9.0     1.4      2.8        12.4         0.0%
+Inundação informada           100.0%         7.1                    4.4                   36.8               7.8        3.5     0.3      0.6         3.0        81.5%
+Passeio aleatório              41.1%         3.0                    3.0                    3.0               8.0        3.4     1.5      3.0         0.0         0.0%
+Passeio aleatório informado    90.2%         1.1                    0.7                    3.0               1.3        1.8     0.3      0.7         0.0        80.6%
+
+rede_enunciado (TTL = 4)
+Algoritmo                    Sucesso  Msgs/busca  Msgs/busca c/ sucesso  Msgs/busca s/ sucesso  Msgs por sucesso  Nós/busca  Saltos  Rodadas  Duplicadas  Resp. cache
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Inundação                     100.0%        14.6                   14.3                   19.3              15.9        9.3     1.9      3.9         3.5         0.0%
+Inundação informada           100.0%         4.9                    3.7                   19.3               5.3        3.9     0.5      1.1         1.0        70.8%
+Passeio aleatório              46.9%         3.7                    3.4                    4.0               8.6        4.0     1.7      3.4         0.0         0.0%
+Passeio aleatório informado    88.1%         1.8                    1.3                    4.0               2.2        2.2     0.6      1.3         0.0        71.7%
+
+rede_grande (TTL = 6)
+Algoritmo                    Sucesso  Msgs/busca  Msgs/busca c/ sucesso  Msgs/busca s/ sucesso  Msgs por sucesso  Nós/busca  Saltos  Rodadas  Duplicadas  Resp. cache
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Inundação                     100.0%        60.9                   60.0                   72.6              65.7       26.4     2.8      5.6        28.2         0.0%
+Inundação informada           100.0%        28.9                   25.5                   72.6              31.2       15.3     1.4      2.7         9.2        74.1%
+Passeio aleatório              21.9%         5.9                    5.3                    6.0              28.9        6.3     2.7      5.3         0.0         0.0%
+Passeio aleatório informado    45.0%         5.2                    4.1                    6.0              12.5        5.4     2.1      4.1         0.0        60.8%
+
+rede_malha (TTL = 3)
+Algoritmo                    Sucesso  Msgs/busca  Msgs/busca c/ sucesso  Msgs/busca s/ sucesso  Msgs por sucesso  Nós/busca  Saltos  Rodadas  Duplicadas  Resp. cache
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Inundação                     100.0%        15.5                   15.1                   19.6              16.9        8.5     1.7      3.4         5.9         0.0%
+Inundação informada           100.0%         3.9                    2.4                   19.6               4.2        3.1     0.3      0.6         1.2        81.8%
+Passeio aleatório              40.4%         3.1                    3.2                    3.0               8.3        3.5     1.6      3.2         0.0         0.0%
+Passeio aleatório informado    83.3%         1.3                    0.8                    3.0               1.7        2.0     0.4      0.8         0.0        78.6%
+
+====================================================================================================
+INUNDAÇÃO x PASSEIO ALEATÓRIO - menor TTL que atinge 90% de sucesso e custo nesse TTL
+====================================================================================================
+Rede            Algoritmo                     TTL p/ 90%  Msgs/busca  Msgs por sucesso
+--------------------------------------------------------------------------------------
+rede_anel       Inundação                              4         7.0               8.0
+rede_anel       Inundação informada                    2         1.3               1.5
+rede_anel       Passeio aleatório                      8         7.3               8.3
+rede_anel       Passeio aleatório informado            3         0.9               1.0
+rede_densa      Inundação                              2        18.9              21.4
+rede_densa      Inundação informada                    1         2.6               3.1
+rede_densa      Passeio aleatório                     10         8.4               9.5
+rede_densa      Passeio aleatório informado            3         1.1               1.3
+rede_enunciado  Inundação                              3        11.2              13.5
+rede_enunciado  Inundação informada                    2         3.7               4.3
+rede_enunciado  Passeio aleatório                     15        10.0              11.1
+rede_enunciado  Passeio aleatório informado            5         1.8               2.2
+rede_grande     Inundação                              4        50.5              59.2
+rede_grande     Inundação informada                    3        19.1              22.0
+rede_grande     Passeio aleatório            não atingiu           —                 —
+rede_grande     Passeio aleatório informado           20         7.5               8.9
+rede_malha      Inundação                              3        15.5              16.9
+rede_malha      Inundação informada                    2         3.1               3.4
+rede_malha      Passeio aleatório                     10         8.5               9.8
+rede_malha      Passeio aleatório informado            5         1.2               1.4
+
+Relatórios completos em evidencias\experimentos_20261207_153935:
+- evidencias\experimentos_20261207_153935\relatorio.html
+- evidencias\experimentos_20261207_153935\relatorio.txt
+- evidencias\experimentos_20261207_153935\resumo.csv
+- evidencias\experimentos_20261207_153935\buscas_detalhadas.csv
+- evidencias\experimentos_20261207_153935\topologias.csv

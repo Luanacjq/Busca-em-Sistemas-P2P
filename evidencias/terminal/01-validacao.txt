@@ -1,0 +1,43 @@
+> python main.py --validar-todas
+
+
+[VÁLIDA]   configs\rede_anel.json
+Rede: rede_anel
+Nós: 8 | Arestas: 8 | Vizinhos por nó: 2 a 2 (média 2.00; limite 2 a 2) | Diâmetro: 4
+
+[VÁLIDA]   configs\rede_densa.json
+Rede: rede_densa
+Nós: 10 | Arestas: 23 | Vizinhos por nó: 4 a 5 (média 4.60; limite 3 a 5) | Diâmetro: 3
+
+[VÁLIDA]   configs\rede_enunciado.txt
+Rede: rede_enunciado
+Nós: 12 | Arestas: 16 | Vizinhos por nó: 2 a 3 (média 2.67; limite 2 a 4) | Diâmetro: 4
+
+[VÁLIDA]   configs\rede_grande.json
+Rede: rede_grande
+Nós: 30 | Arestas: 51 | Vizinhos por nó: 2 a 5 (média 3.40; limite 2 a 5) | Diâmetro: 6
+
+[VÁLIDA]   configs\rede_malha.json
+Rede: rede_malha
+Nós: 10 | Arestas: 16 | Vizinhos por nó: 2 a 4 (média 3.20; limite 2 a 4) | Diâmetro: 3
+
+[INVÁLIDA] configs\invalidas\auto_aresta.json
+  Configuração inválida:
+    - Aresta de n2 para ele mesmo.
+
+[INVÁLIDA] configs\invalidas\limite_vizinhos.json
+  Configuração inválida:
+    - n1 possui 4 vizinho(s); o permitido é de 2 a 3.
+
+[INVÁLIDA] configs\invalidas\no_desconhecido.txt
+  Configuração inválida:
+    - num_nodes = 3, mas a configuração descreve 4 nó(s): n1, n2, n3, n9.
+    - O nó n9 não possui recursos.
+
+[INVÁLIDA] configs\invalidas\particionada.json
+  Configuração inválida:
+    - A rede está particionada. Nós sem caminho até n1: n4, n5, n6.
+
+[INVÁLIDA] configs\invalidas\sem_recurso.json
+  Configuração inválida:
+    - O nó n2 não possui recursos.

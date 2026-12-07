@@ -1,0 +1,53 @@
+EVIDÊNCIAS - BUSCAS EM SISTEMA P2P
+Data e hora: 07/12/2026 15:39:33
+Rede: rede_enunciado | 12 nós | 16 arestas | vizinhos 2-3 | diâmetro 4
+======================================================================
+
+Algoritmo: flooding
+Busca: n1 procura r17 com TTL 4
+Encontrado: Sim
+Localização: n12
+Resposta pelo cache: Não
+Mensagens: 23 (requisições 19, duplicadas 8, respostas 4)
+Nós envolvidos: 12 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12)
+Caminho: n1 -> n2 -> n4 -> n8 -> n12
+Rodadas: 8
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n1 procura r17 com TTL 4
+Encontrado: Sim
+Localização: n12
+Resposta pelo cache: Não
+Mensagens: 23 (requisições 19, duplicadas 8, respostas 4)
+Nós envolvidos: 12 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12)
+Caminho: n1 -> n2 -> n4 -> n8 -> n12
+Rodadas: 8
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n1 procura r17 com TTL 4
+Encontrado: Não
+Localização: não localizada
+Resposta pelo cache: Não
+Mensagens: 4 (requisições 4, duplicadas 0, respostas 0)
+Nós envolvidos: 5 (n1, n2, n4, n5, n8)
+Caminho: n1 -> n2 -> n4 -> n8 -> n5
+Rodadas: 4
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n1 procura r17 com TTL 4
+Encontrado: Não
+Localização: não localizada
+Resposta pelo cache: Não
+Mensagens: 4 (requisições 4, duplicadas 0, respostas 0)
+Nós envolvidos: 5 (n1, n2, n4, n5, n8)
+Caminho: n1 -> n2 -> n4 -> n8 -> n5
+Rodadas: 4
+----------------------------------------------------------------------
+
+RESUMO
+
+PASSEIO ALEATÓRIO - média de 200 execuções (sementes diferentes, cache vazio):
+  taxa de sucesso: 37.5% | mensagens por busca: 5.5 | saltos médios quando encontra: 4.0

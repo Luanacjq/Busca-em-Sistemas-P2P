@@ -1,0 +1,6 @@
+﻿rede;nos;arestas;grau_min;grau_max;grau_medio;diametro;recursos_distintos
+rede_anel;8;8;2;2;2,0000;4;8
+rede_densa;10;23;4;5;4,6000;3;10
+rede_enunciado;12;16;2;3;2,6700;4;17
+rede_grande;30;51;2;5;3,4000;6;33
+rede_malha;10;16;2;4;3,2000;3;10

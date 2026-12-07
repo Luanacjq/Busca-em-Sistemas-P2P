@@ -1,5 +1,0 @@
-﻿algoritmo,recurso,origem,encontrado,localizacao,mensagens,nos_envolvidos,nos,caminho,cache_hit
-flooding,r8,n1,True,n8,11,10,"n1, n10, n2, n3, n4, n5, n6, n7, n8, n9",n1 -> n4 -> n8,False
-informed_flooding,r8,n1,True,n8,11,10,"n1, n10, n2, n3, n4, n5, n6, n7, n8, n9",n1 -> n4 -> n8,False
-random_walk,r8,n1,False,,5,6,"n1, n10, n2, n3, n4, n6",n1 -> n4 -> n3 -> n2 -> n6 -> n10,False
-informed_random_walk,r8,n1,False,,5,6,"n1, n10, n2, n3, n4, n6",n1 -> n4 -> n3 -> n2 -> n6 -> n10,False

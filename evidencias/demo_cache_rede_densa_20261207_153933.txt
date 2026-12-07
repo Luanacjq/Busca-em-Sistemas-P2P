@@ -1,0 +1,444 @@
+EVIDÊNCIAS - BUSCAS EM SISTEMA P2P
+Data e hora: 07/12/2026 15:39:33
+Rede: rede_densa | 10 nós | 23 arestas | vizinhos 4-5 | diâmetro 3
+======================================================================
+
+Algoritmo: flooding
+Busca: n1 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 37 (requisições 34, duplicadas 25, respostas 3)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n1 -> n2 -> n6 -> n10
+Rodadas: 6
+----------------------------------------------------------------------
+
+Algoritmo: flooding
+Busca: n2 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 36 (requisições 34, duplicadas 25, respostas 2)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n2 -> n6 -> n10
+Rodadas: 4
+----------------------------------------------------------------------
+
+Algoritmo: flooding
+Busca: n3 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 36 (requisições 34, duplicadas 25, respostas 2)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n3 -> n6 -> n10
+Rodadas: 4
+----------------------------------------------------------------------
+
+Algoritmo: flooding
+Busca: n4 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 36 (requisições 34, duplicadas 25, respostas 2)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n4 -> n7 -> n10
+Rodadas: 4
+----------------------------------------------------------------------
+
+Algoritmo: flooding
+Busca: n5 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 36 (requisições 34, duplicadas 25, respostas 2)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n5 -> n8 -> n10
+Rodadas: 4
+----------------------------------------------------------------------
+
+Algoritmo: flooding
+Busca: n6 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 20 (requisições 19, duplicadas 0, respostas 1)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n6 -> n10
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: flooding
+Busca: n7 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 22 (requisições 21, duplicadas 0, respostas 1)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n7 -> n10
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: flooding
+Busca: n8 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 21 (requisições 20, duplicadas 0, respostas 1)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n8 -> n10
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: flooding
+Busca: n9 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 17 (requisições 16, duplicadas 0, respostas 1)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n9 -> n10
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: flooding
+Busca: n10 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n10)
+Caminho: n10
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n1 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 37 (requisições 34, duplicadas 25, respostas 3)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n1 -> n2 -> n6 -> n10
+Rodadas: 6
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n2 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n2
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n2)
+Caminho: n2
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n3 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n1
+Mensagens: 16 (requisições 13, duplicadas 0, respostas 3)
+Nós envolvidos: 9 (n1, n2, n3, n4, n5, n6, n7, n8, n10)
+Caminho: n3 -> n1
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n4 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n1
+Mensagens: 19 (requisições 17, duplicadas 0, respostas 2)
+Nós envolvidos: 10 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n4 -> n1
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n5 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n1
+Mensagens: 15 (requisições 12, duplicadas 0, respostas 3)
+Nós envolvidos: 9 (n1, n2, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n5 -> n1
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n6 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n6
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n6)
+Caminho: n6
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n7 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n3
+Mensagens: 13 (requisições 9, duplicadas 0, respostas 4)
+Nós envolvidos: 8 (n3, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n7 -> n3
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n8 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n4
+Mensagens: 12 (requisições 8, duplicadas 0, respostas 4)
+Nós envolvidos: 7 (n4, n5, n6, n7, n8, n9, n10)
+Caminho: n8 -> n4
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n9 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n5
+Mensagens: 8 (requisições 4, duplicadas 0, respostas 4)
+Nós envolvidos: 5 (n5, n6, n8, n9, n10)
+Caminho: n9 -> n5
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: informed_flooding
+Busca: n10 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n10)
+Caminho: n10
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n1 procura r10 com TTL 8
+Encontrado: Não
+Localização: não localizada
+Resposta pelo cache: Não
+Mensagens: 8 (requisições 8, duplicadas 0, respostas 0)
+Nós envolvidos: 8 (n1, n2, n3, n4, n5, n6, n7, n8)
+Caminho: n1 -> n2 -> n3 -> n7 -> n8 -> n5 -> n4 -> n3 -> n6
+Rodadas: 8
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n2 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 16 (requisições 8, duplicadas 0, respostas 8)
+Nós envolvidos: 9 (n1, n2, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n2 -> n1 -> n4 -> n5 -> n9 -> n8 -> n7 -> n6 -> n10
+Rodadas: 16
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n3 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 16 (requisições 8, duplicadas 0, respostas 8)
+Nós envolvidos: 9 (n1, n2, n3, n4, n5, n6, n7, n8, n10)
+Caminho: n3 -> n6 -> n2 -> n1 -> n5 -> n4 -> n8 -> n7 -> n10
+Rodadas: 16
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n4 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 8 (requisições 4, duplicadas 0, respostas 4)
+Nós envolvidos: 5 (n4, n5, n8, n9, n10)
+Caminho: n4 -> n5 -> n9 -> n8 -> n10
+Rodadas: 8
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n5 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 10 (requisições 5, duplicadas 0, respostas 5)
+Nós envolvidos: 6 (n1, n2, n3, n5, n6, n10)
+Caminho: n5 -> n1 -> n3 -> n2 -> n6 -> n10
+Rodadas: 10
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n6 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 14 (requisições 7, duplicadas 0, respostas 7)
+Nós envolvidos: 8 (n2, n3, n5, n6, n7, n8, n9, n10)
+Caminho: n6 -> n7 -> n3 -> n2 -> n5 -> n8 -> n9 -> n10
+Rodadas: 14
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n7 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 2 (requisições 1, duplicadas 0, respostas 1)
+Nós envolvidos: 2 (n7, n10)
+Caminho: n7 -> n10
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n8 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 14 (requisições 7, duplicadas 0, respostas 7)
+Nós envolvidos: 8 (n1, n2, n3, n4, n5, n6, n8, n10)
+Caminho: n8 -> n4 -> n5 -> n2 -> n1 -> n3 -> n6 -> n10
+Rodadas: 14
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n9 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 2 (requisições 1, duplicadas 0, respostas 1)
+Nós envolvidos: 2 (n9, n10)
+Caminho: n9 -> n10
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: random_walk
+Busca: n10 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n10)
+Caminho: n10
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n1 procura r10 com TTL 8
+Encontrado: Não
+Localização: não localizada
+Resposta pelo cache: Não
+Mensagens: 8 (requisições 8, duplicadas 0, respostas 0)
+Nós envolvidos: 8 (n1, n2, n3, n4, n5, n6, n7, n8)
+Caminho: n1 -> n2 -> n3 -> n7 -> n8 -> n5 -> n4 -> n3 -> n6
+Rodadas: 8
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n2 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 16 (requisições 8, duplicadas 0, respostas 8)
+Nós envolvidos: 9 (n1, n2, n4, n5, n6, n7, n8, n9, n10)
+Caminho: n2 -> n1 -> n4 -> n5 -> n9 -> n8 -> n7 -> n6 -> n10
+Rodadas: 16
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n3 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n6
+Mensagens: 2 (requisições 1, duplicadas 0, respostas 1)
+Nós envolvidos: 2 (n3, n6)
+Caminho: n3 -> n6
+Rodadas: 2
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n4 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n4
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n4)
+Caminho: n4
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n5 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n5
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n5)
+Caminho: n5
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n6 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n6
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n6)
+Caminho: n6
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n7 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n7
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n7)
+Caminho: n7
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n8 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n8
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n8)
+Caminho: n8
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n9 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Sim, por n9
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n9)
+Caminho: n9
+Rodadas: 0
+----------------------------------------------------------------------
+
+Algoritmo: informed_random_walk
+Busca: n10 procura r10 com TTL 8
+Encontrado: Sim
+Localização: n10
+Resposta pelo cache: Não
+Mensagens: 0 (requisições 0, duplicadas 0, respostas 0)
+Nós envolvidos: 1 (n10)
+Caminho: n10
+Rodadas: 0
+----------------------------------------------------------------------

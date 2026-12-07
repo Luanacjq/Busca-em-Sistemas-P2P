@@ -1,0 +1,70 @@
+> python main.py --config configs/rede_anel.json --origem n1 --recurso r99 --ttl 3
+
+Arquivo 'configs/rede_anel.json' carregado e validado com sucesso:
+  - rede conectada (não particionada)
+  - todos os nós têm entre 2 e 2 vizinhos
+  - todos os nós possuem recursos
+  - não há arestas de um nó para ele mesmo
+Rede: rede_anel
+Nós: 8 | Arestas: 8 | Vizinhos por nó: 2 a 2 (média 2.00; limite 2 a 2) | Diâmetro: 4
+
+COMPARAÇÃO DOS QUATRO ALGORITMOS: n1 procura r99 com TTL 3
+(cada algoritmo começa com o cache vazio)
+
+================================================================
+Algoritmo:            flooding
+Busca:                n1 procura r99 (TTL 3)
+Resultado:            NÃO ENCONTRADO
+Mensagens trocadas:   6 (requisições: 6, das quais duplicadas: 0; respostas: 0)
+Nós envolvidos:       7 (n1, n2, n3, n4, n6, n7, n8)
+Caminho percorrido:   -
+Rodadas (tempo):      3
+================================================================
+
+================================================================
+Algoritmo:            informed_flooding
+Busca:                n1 procura r99 (TTL 3)
+Resultado:            NÃO ENCONTRADO
+Mensagens trocadas:   6 (requisições: 6, das quais duplicadas: 0; respostas: 0)
+Nós envolvidos:       7 (n1, n2, n3, n4, n6, n7, n8)
+Caminho percorrido:   -
+Rodadas (tempo):      3
+================================================================
+
+================================================================
+Algoritmo:            random_walk
+Busca:                n1 procura r99 (TTL 3)
+Resultado:            NÃO ENCONTRADO
+Mensagens trocadas:   3 (requisições: 3, das quais duplicadas: 0; respostas: 0)
+Nós envolvidos:       4 (n1, n2, n3, n4)
+Caminho percorrido:   n1 -> n2 -> n3 -> n4
+Rodadas (tempo):      3
+================================================================
+
+================================================================
+Algoritmo:            informed_random_walk
+Busca:                n1 procura r99 (TTL 3)
+Resultado:            NÃO ENCONTRADO
+Mensagens trocadas:   3 (requisições: 3, das quais duplicadas: 0; respostas: 0)
+Nós envolvidos:       4 (n1, n2, n3, n4)
+Caminho percorrido:   n1 -> n2 -> n3 -> n4
+Rodadas (tempo):      3
+================================================================
+
+RESUMO COMPARATIVO
+
+Algoritmo              Encontrou  Local  Mensagens  Duplic.  Nós env.  Saltos  Cache
+------------------------------------------------------------------------------------
+flooding                     Não      -          6        0         7       -    não
+informed_flooding            Não      -          6        0         7       -    não
+random_walk                  Não      -          3        0         4       -    não
+informed_random_walk         Não      -          3        0         4       -    não
+
+PASSEIO ALEATÓRIO - média de 200 execuções (sementes diferentes, cache vazio):
+  taxa de sucesso: 0.0% | mensagens por busca: 3.0 | saltos médios quando encontra: 0.0
+
+Evidências salvas em:
+- evidencias\comparacao_rede_anel_20261207_153933.csv
+- evidencias\comparacao_rede_anel_20261207_153933.txt
+
+Dica: use --visualizar para gerar o desenho da rede e a animação da busca.

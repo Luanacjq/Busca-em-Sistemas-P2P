@@ -1,0 +1,76 @@
+> python main.py --config configs/rede_enunciado.txt --origem n1 --recurso r17 --ttl 4
+
+Arquivo 'configs/rede_enunciado.txt' carregado e validado com sucesso:
+  - rede conectada (não particionada)
+  - todos os nós têm entre 2 e 4 vizinhos
+  - todos os nós possuem recursos
+  - não há arestas de um nó para ele mesmo
+Rede: rede_enunciado
+Nós: 12 | Arestas: 16 | Vizinhos por nó: 2 a 3 (média 2.67; limite 2 a 4) | Diâmetro: 4
+
+COMPARAÇÃO DOS QUATRO ALGORITMOS: n1 procura r17 com TTL 4
+(cada algoritmo começa com o cache vazio)
+
+================================================================
+Algoritmo:            flooding
+Busca:                n1 procura r17 (TTL 4)
+Resultado:            ENCONTRADO
+Localização:          n12
+Resposta pelo cache:  não
+Saltos até resposta:  4
+Mensagens trocadas:   23 (requisições: 19, das quais duplicadas: 8; respostas: 4)
+Nós envolvidos:       12 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12)
+Caminho da busca:     n1 -> n2 -> n4 -> n8 -> n12
+Rodadas (tempo):      8
+================================================================
+
+================================================================
+Algoritmo:            informed_flooding
+Busca:                n1 procura r17 (TTL 4)
+Resultado:            ENCONTRADO
+Localização:          n12
+Resposta pelo cache:  não
+Saltos até resposta:  4
+Mensagens trocadas:   23 (requisições: 19, das quais duplicadas: 8; respostas: 4)
+Nós envolvidos:       12 (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12)
+Caminho da busca:     n1 -> n2 -> n4 -> n8 -> n12
+Rodadas (tempo):      8
+================================================================
+
+================================================================
+Algoritmo:            random_walk
+Busca:                n1 procura r17 (TTL 4)
+Resultado:            NÃO ENCONTRADO
+Mensagens trocadas:   4 (requisições: 4, das quais duplicadas: 0; respostas: 0)
+Nós envolvidos:       5 (n1, n2, n4, n5, n8)
+Caminho percorrido:   n1 -> n2 -> n4 -> n8 -> n5
+Rodadas (tempo):      4
+================================================================
+
+================================================================
+Algoritmo:            informed_random_walk
+Busca:                n1 procura r17 (TTL 4)
+Resultado:            NÃO ENCONTRADO
+Mensagens trocadas:   4 (requisições: 4, das quais duplicadas: 0; respostas: 0)
+Nós envolvidos:       5 (n1, n2, n4, n5, n8)
+Caminho percorrido:   n1 -> n2 -> n4 -> n8 -> n5
+Rodadas (tempo):      4
+================================================================
+
+RESUMO COMPARATIVO
+
+Algoritmo              Encontrou  Local  Mensagens  Duplic.  Nós env.  Saltos  Cache
+------------------------------------------------------------------------------------
+flooding                     Sim    n12         23        8        12       4    não
+informed_flooding            Sim    n12         23        8        12       4    não
+random_walk                  Não      -          4        0         5       -    não
+informed_random_walk         Não      -          4        0         5       -    não
+
+PASSEIO ALEATÓRIO - média de 200 execuções (sementes diferentes, cache vazio):
+  taxa de sucesso: 37.5% | mensagens por busca: 5.5 | saltos médios quando encontra: 4.0
+
+Evidências salvas em:
+- evidencias\comparacao_rede_enunciado_20261207_153933.csv
+- evidencias\comparacao_rede_enunciado_20261207_153933.txt
+
+Dica: use --visualizar para gerar o desenho da rede e a animação da busca.

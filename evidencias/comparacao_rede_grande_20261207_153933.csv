@@ -1,0 +1,5 @@
+﻿algoritmo;origem;recurso;ttl;encontrado;localizacao;respondido_por;cache_hit;mensagens;mensagens_busca;mensagens_duplicadas;mensagens_resposta;nos_envolvidos;nos;saltos;rodadas;caminho
+flooding;n1;r_livro;6;sim;n13;n13;não;72;66;36;6;30;n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n16, n17, n18, n19, n20, n21, n22, n23, n24, n25, n26, n27, n28, n29, n30;3;6;n1 -> n11 -> n24 -> n13
+informed_flooding;n1;r_livro;6;sim;n13;n13;não;72;66;36;6;30;n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n16, n17, n18, n19, n20, n21, n22, n23, n24, n25, n26, n27, n28, n29, n30;3;6;n1 -> n11 -> n24 -> n13
+random_walk;n1;r_livro;6;não;;;não;6;6;0;0;7;n1, n8, n10, n11, n12, n24, n25;;6;n1 -> n11 -> n24 -> n25 -> n8 -> n10 -> n12
+informed_random_walk;n1;r_livro;6;não;;;não;6;6;0;0;7;n1, n8, n10, n11, n12, n24, n25;;6;n1 -> n11 -> n24 -> n25 -> n8 -> n10 -> n12
