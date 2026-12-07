@@ -36,4 +36,5 @@ você executa o programa. Execute os comandos abaixo na pasta do projeto
   7. A pasta evidencias com os arquivos gerados
      Captura: 10-arquivos-gerados.png
 
-Não há resultados pré-fabricados aqui: registre a execução real no seu PC.
+Máquina usada nos testes: capturas/00-maquina-dos-testes.png (fastfetch).
+Os resultados desta pasta vêm de execuções reais; os .txt de terminal/ registram a saída de cada comando.
