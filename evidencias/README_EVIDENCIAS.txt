@@ -12,8 +12,10 @@ você executa o programa. Execute os comandos abaixo na pasta do projeto
   2. Comparação dos 4 algoritmos numa busca
        python main.py --config configs/rede_malha.json --origem n1 --recurso r8 --ttl 5 --visualizar
      Captura: 02-comparacao-malha.png
-     Abra o evidencias/animacao_comparacao_*.html no navegador, clique em
-     "Animar" e capture: 03-animacao.png
+     Abra o evidencias/simulador_comparacao_*.html no navegador (a busca já
+     começa animada) e capture: 03-animacao.png
+     Simulador completo para a apresentação ao vivo:
+       python main.py --simulador --abrir
 
   3. Rede no formato texto do enunciado
        python main.py --config configs/rede_enunciado.txt --origem n1 --recurso r17 --ttl 4

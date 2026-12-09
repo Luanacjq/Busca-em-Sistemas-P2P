@@ -17,7 +17,8 @@ Usa **somente a biblioteca padrão** (Python 3.8 ou superior). Não é preciso i
 main.py            interface de linha de comando (todos os modos de execução)
 rede_p2p.py        leitura da configuração, validações e algoritmos de busca
 experimentos.py    testes comparativos (tabelas, CSV e relatório HTML com gráficos)
-visualizacao.py    desenho da rede e animação da busca (HTML)
+visualizacao.py    simulador visual interativo (gera simulador.html)
+simulador.html     simulador pronto: abra no navegador
 configs/           redes válidas usadas nos testes
 configs/invalidas/ redes com erro, para demonstrar as validações
 evidencias/        relatórios gerados ao executar o programa
@@ -127,19 +128,30 @@ python main.py --config configs/rede_enunciado.txt --interativo --visualizar
 
 O menu permite fazer buscas, comparar os quatro algoritmos, listar nós, vizinhos e recursos, ver o conteúdo do cache e limpá-lo. O cache é mantido entre as buscas.
 
-### 2.6 Representação gráfica e animação (requisito opcional)
-
-Acrescente `--visualizar` em qualquer comando de busca (e `--abrir` para abrir o navegador automaticamente):
+### 2.6 Simulador visual: representação gráfica e animação (requisito opcional)
 
 ```bash
-python main.py --config configs/rede_grande.json --origem n1 --recurso r_livro --ttl 6 --visualizar --abrir
+python main.py --simulador --abrir
 ```
 
-É gerado um arquivo `evidencias/animacao_*.html` com:
+Gera o `simulador.html` (na pasta do projeto), uma página única que abre em qualquer navegador, sem internet. Nela você:
 
-- o desenho da rede (passe o mouse sobre um nó para ver os recursos);
-- a animação, rodada a rodada, de cada mensagem: requisição em azul, duplicada tracejada em cinza e resposta em laranja;
-- o contador de mensagens e o registro de todas as mensagens enviadas.
+- escolhe a **rede** (todas as redes válidas de `configs/`), o **algoritmo**, o **nó de origem** (na lista ou clicando no nó do grafo), o **recurso** e o **TTL**;
+- vê, antes de buscar, onde o recurso está e até onde o TTL alcança (os nós fora do alcance ficam apagados);
+- clica em **Buscar** e acompanha a animação: requisições em azul, duplicadas tracejadas em cinza com um "×" e respostas em laranja voltando à origem;
+- pausa, avança ou volta rodada a rodada, arrasta a linha do tempo e muda a velocidade;
+- vê ao vivo o contador de mensagens (requisições, duplicadas e respostas), os nós envolvidos e o registro de cada mensagem;
+- usa **Comparar os 4** para rodar os quatro algoritmos com os mesmos parâmetros;
+- liga ou desliga **Manter o cache** para ver a busca informada aprendendo. O ponto amarelo indica um nó com cache, e passar o mouse sobre ele mostra o conteúdo do cache;
+- clica numa linha do **Histórico** para rever qualquer busca.
+
+Os algoritmos da página seguem exatamente as mesmas regras do `rede_p2p.py`, e o sorteio do passeio aleatório usa o mesmo gerador do Python. Com a mesma semente, a página faz o mesmo caminho e conta as mesmas mensagens que o terminal (conferido em 3000 buscas).
+
+Acrescentar `--visualizar` a um comando de busca gera o simulador já preenchido com aquela busca, em `evidencias/simulador_*.html`:
+
+```bash
+python main.py --config configs/rede_grande.json --origem n1 --recurso r_livro --ttl 6 --algoritmo flooding --visualizar --abrir
+```
 
 ### 2.7 Testes comparativos (tabelas e gráficos)
 

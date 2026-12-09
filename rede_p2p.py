@@ -21,6 +21,7 @@ Modelo de simulação (igual para os quatro algoritmos)
 
 import json
 import random
+import re
 from collections import deque
 from pathlib import Path
 
@@ -45,68 +46,109 @@ class NetworkConfigError(Exception):
 # Leitura da configuração (JSON ou formato texto do enunciado)
 # ---------------------------------------------------------------------------
 
+def _clean(item):
+    return item.strip().strip("[]()").strip().strip("'\"").strip()
+
+
 def _split_list(text):
-    return [item.strip() for item in text.split(",") if item.strip()]
+    """'r1, r2' / '[r1, r2]' / '["r1", "r2"]' -> ['r1', 'r2']"""
+    text = text.strip()
+    if text[:1] in "[(" and text[-1:] in "])":
+        text = text[1:-1]
+    return [_clean(item) for item in text.split(",") if _clean(item)]
 
 
 def parse_text_config(text):
-    """Lê o formato do enunciado (também aceita arquivos .yaml/.yml nesse formato):
+    """Lê o formato do enunciado e também YAML equivalente (.txt, .yaml ou .yml):
 
-        num_nodes: 12
-        min_neighbors: 2
-        max_neighbors: 4
-        resources:
-           n1: r1, r2, r3
-        edges:
+        num_nodes: 12             num_nodes: 12
+        min_neighbors: 2          ...
+        max_neighbors: 4          resources:
+        resources:                  n1: [r1, r2, r3]      (ou uma lista com "- r1")
+           n1: r1, r2, r3         edges:
+        edges:                      - [n1, n2]            (ou "- - n1" / "  - n2")
            n1, n2
     """
     config = {"resources": {}, "edges": []}
     section = None
+    current_node = None      # nó cujos recursos vêm em lista "- r1" nas linhas seguintes
+    current_edge = None      # aresta escrita como lista "- - n1" / "  - n2"
     for number, raw in enumerate(text.splitlines(), start=1):
         line = raw.split("#", 1)[0].rstrip()
-        if not line.strip():
+        if not line.strip() or line.strip() in ("---", "..."):
             continue
-        indented = line[0] in " \t"
         content = line.strip()
-        if content.startswith("- "):  # tolera listas no estilo YAML
-            content = content[2:].strip()
-            indented = True
+        # itens de lista ("- ...") pertencem à seção atual mesmo sem recuo
+        indented = line[0] in " 	" or (content.startswith("-") and section is not None)
+        nested = re.match(r"^-\s+-\s+(.*)$", content)
+        if nested:
+            content = "- - " + nested.group(1)
+        elif re.match(r"^-\s+", content):
+            content = "- " + content[1:].strip()
 
         if not indented:
+            if current_edge is not None and len(current_edge) != 2:
+                raise NetworkConfigError(f"Linha {number}: aresta deve ter 2 nós.")
+            current_node = current_edge = None
             if ":" not in content:
                 raise NetworkConfigError(f"Linha {number}: esperado 'chave: valor'.")
             key, value = (part.strip() for part in content.split(":", 1))
             if key in ("resources", "edges"):
                 section = key
-                if value:
+                if value and value not in ("{}", "[]"):
                     raise NetworkConfigError(
                         f"Linha {number}: os itens de '{key}' devem vir nas linhas seguintes."
                     )
             elif key in ("num_nodes", "min_neighbors", "max_neighbors"):
                 section = None
                 try:
-                    config[key] = int(value)
+                    config[key] = int(_clean(value))
                 except ValueError:
                     raise NetworkConfigError(
                         f"Linha {number}: '{key}' deve ser um número inteiro."
                     ) from None
             else:
                 raise NetworkConfigError(f"Linha {number}: chave desconhecida '{key}'.")
+
         elif section == "resources":
+            if content.startswith("- ") or content == "-":
+                if current_node is None:
+                    raise NetworkConfigError(f"Linha {number}: recurso sem nó ('n1:' antes da lista).")
+                config["resources"][current_node].extend(_split_list(content[1:]))
+                continue
             if ":" not in content:
                 raise NetworkConfigError(f"Linha {number}: esperado 'nó: r1, r2, ...'.")
             node, items = (part.strip() for part in content.split(":", 1))
+            node = _clean(node)
             if node in config["resources"]:
                 raise NetworkConfigError(f"Linha {number}: nó {node} repetido em resources.")
             config["resources"][node] = _split_list(items)
+            current_node = node if not items else None
+
         elif section == "edges":
-            content = content.strip("[]()")
+            if content.startswith("- - "):          # início de aresta em lista YAML
+                if current_edge is not None and len(current_edge) != 2:
+                    raise NetworkConfigError(f"Linha {number}: aresta deve ter 2 nós.")
+                current_edge = [_clean(content[4:])]
+                config["edges"].append(current_edge)
+                continue
+            if content.startswith("- ") and current_edge is not None and len(current_edge) == 1                     and "," not in content:
+                current_edge.append(_clean(content[2:]))
+                continue
+            if content.startswith("- "):
+                content = content[2:]
+            if current_edge is not None and len(current_edge) != 2:
+                raise NetworkConfigError(f"Linha {number}: aresta deve ter 2 nós.")
+            current_edge = None
             parts = _split_list(content)
             if len(parts) != 2:
                 raise NetworkConfigError(f"Linha {number}: aresta deve ter 2 nós ('n1, n2').")
             config["edges"].append(parts)
         else:
             raise NetworkConfigError(f"Linha {number}: conteúdo fora de uma seção.")
+
+    if any(len(edge) != 2 for edge in config["edges"]):
+        raise NetworkConfigError("Toda aresta deve ter exatamente 2 nós.")
     return config
 
 

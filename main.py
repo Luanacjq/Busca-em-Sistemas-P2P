@@ -158,10 +158,45 @@ def save_evidence(network, results, output_dir, label, extra_lines=()):
     return txt_path
 
 
-def save_animation(network, results, output_dir, label, open_browser):
-    path = visualizacao.write_html(network, results, output_dir, f"animacao_{label}_{network.name}")
-    print(f"- {path}  (abra no navegador para ver a rede e a animação)")
+def simulator_networks(network=None):
+    """Todas as redes válidas de configs/ (e a rede atual, se vier de outro arquivo)."""
+    networks = []
+    for path in default_configs():
+        try:
+            networks.append(P2PNetwork.from_file(path))
+        except NetworkConfigError:
+            pass
+    if network is not None:
+        networks = [n for n in networks if n.name != network.name]
+        networks.insert(0, network)
+    return networks
+
+
+def save_animation(network, results, output_dir, label, open_browser, action="buscar"):
+    """Gera o simulador já preenchido com os parâmetros desta execução e com a busca rodando."""
+    last = results[-1]
+    initial = {
+        "rede": network.name, "algoritmo": last["algoritmo"], "origem": last["origem"],
+        "recurso": last["recurso"], "ttl": last["ttl"], "seed": last.get("seed", 42),
+        "auto": True, "acao": action,
+    }
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    path = Path(output_dir) / f"simulador_{label}_{network.name}_{stamp}.html"
+    visualizacao.write_simulator(simulator_networks(network), path, initial)
+    print(f"- {path}  (simulador: abra no navegador para ver a animação e fazer outras buscas)")
     if open_browser:
+        webbrowser.open(path.resolve().as_uri())
+
+
+def run_simulator(args):
+    """Gera o simulador interativo (simulador.html) com todas as redes válidas."""
+    network = P2PNetwork.from_file(args.config) if args.config_informada else None
+    initial = {"rede": network.name if network else "rede_malha", "algoritmo": args.algoritmo or "flooding",
+               "origem": args.origem, "recurso": args.recurso, "ttl": args.ttl, "seed": args.seed}
+    path = visualizacao.write_simulator(simulator_networks(network), Path("simulador.html"), initial)
+    print(f"Simulador gerado: {path.resolve()}")
+    print("Abra no navegador, escolha a rede, o algoritmo, a origem, o recurso e o TTL e clique em Buscar.")
+    if args.abrir:
         webbrowser.open(path.resolve().as_uri())
 
 
@@ -208,12 +243,15 @@ def run_comparison(network, args):
         print(line)
     save_evidence(network, results, args.saida, "comparacao", ["", "RESUMO"] + extra)
     if args.visualizar:
-        save_animation(network, results, args.saida, "comparacao", args.abrir)
+        for r in results:
+            r["seed"] = args.seed
+        save_animation(network, results[:1], args.saida, "comparacao", args.abrir, action="comparar")
 
 
 def run_single(network, args):
     network.clear_cache()
     result = network.search(args.origem, args.recurso, args.ttl, args.algoritmo, seed=args.seed)
+    result["seed"] = args.seed
     print_result(result)
     save_evidence(network, [result], args.saida, "busca")
     if args.visualizar:
@@ -234,6 +272,7 @@ def run_cache_demo(network, args):
             total = 0
             for i, node in enumerate(network.nodes):
                 r = network.search(node, args.recurso, args.ttl, algo, seed=args.seed + i)
+                r["seed"] = args.seed + i
                 total += r["mensagens"]
                 rows.append(r)
                 if algo == informed and i < 3:
@@ -253,12 +292,20 @@ def run_cache_demo(network, args):
     network.clear_cache()
     save_evidence(network, rows, args.saida, "demo_cache")
     if args.visualizar:
-        save_animation(network, results_for_animation, args.saida, "demo_cache", args.abrir)
+        save_animation(network, results_for_animation[:1], args.saida, "demo_cache", args.abrir)
 
 
 def ask(prompt, default=None):
     text = input(f"{prompt}{f' [{default}]' if default is not None else ''}: ").strip()
     return text or (str(default) if default is not None else "")
+
+
+def ask_int(prompt, default):
+    value = ask(prompt, default)
+    try:
+        return int(value)
+    except ValueError:
+        raise ValueError(f"o TTL deve ser um número inteiro (recebido: '{value}').") from None
 
 
 def interactive(network, args):
@@ -285,15 +332,17 @@ def interactive(network, args):
                     algo = ALGORITHMS[int(algo) - 1]
                 origin = ask("Nó inicial", last["origem"])
                 resource = ask("Recurso", last["recurso"])
-                ttl = int(ask("TTL", last["ttl"]))
+                ttl = ask_int("TTL", last["ttl"])
                 last.update(origem=origin, recurso=resource, ttl=ttl, algo=algo)
-                result = network.search(origin, resource, ttl, algo, seed=random.randrange(1 << 30))
+                query_seed = random.randrange(100000)
+                result = network.search(origin, resource, ttl, algo, seed=query_seed)
+                result["seed"] = query_seed
                 results.append(result)
                 print_result(result)
             elif choice == "2":
                 origin = ask("Nó inicial", last["origem"])
                 resource = ask("Recurso", last["recurso"])
-                ttl = int(ask("TTL", last["ttl"]))
+                ttl = ask_int("TTL", last["ttl"])
                 saved = network.cache
                 batch = []
                 for algo in ALGORITHMS:
@@ -381,7 +430,9 @@ def main():
     parser.add_argument("--mostrar-rede", action="store_true",
                         help="Lista nós, vizinhos e recursos depois de validar.")
     parser.add_argument("--visualizar", action="store_true",
-                        help="Gera um HTML com o desenho da rede e a animação da busca.")
+                        help="Gera o simulador visual já com esta busca animada.")
+    parser.add_argument("--simulador", action="store_true",
+                        help="Gera simulador.html: página interativa para escolher algoritmo, origem, recurso e TTL.")
     parser.add_argument("--abrir", action="store_true",
                         help="Abre o HTML gerado no navegador.")
     parser.add_argument("--validar-todas", action="store_true",
@@ -394,6 +445,7 @@ def main():
     parser.add_argument("--inexistentes", type=float, default=0.1,
                         help="Fração das buscas por recurso inexistente em --experimentos.")
     args = parser.parse_args()
+    args.config_informada = any(a == "--config" or a.startswith("--config=") for a in sys.argv[1:])
 
     try:
         if args.validar_todas:
@@ -401,6 +453,9 @@ def main():
             return
         if args.experimentos:
             run_experiments(args)
+            return
+        if args.simulador:
+            run_simulator(args)
             return
 
         network = P2PNetwork.from_file(args.config)
@@ -422,7 +477,7 @@ def main():
         else:
             run_comparison(network, args)
         if args.visualizar is False and not args.interativo:
-            print("\nDica: use --visualizar para gerar o desenho da rede e a animação da busca.")
+            print("\nDica: use --visualizar (ou --simulador) para ver a rede e a animação da busca.")
     except NetworkConfigError as exc:
         print(f"\nERRO NA CONFIGURAÇÃO ({args.config}):\n{exc}")
         raise SystemExit(1)
